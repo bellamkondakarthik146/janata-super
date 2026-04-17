@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Janata Super Bazaar</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+/* Hero Section */
+.hero {
+    position: relative;
+}
+
+.hero img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    filter: brightness(60%);
+}
+
+/* Title */
+.title {
+    position: absolute;
+    top: 40px;
+    left: 20px;
+    color: white;
+    font-size: 28px;
+}
+
+/* Navbar */
+.nav {
+    position: absolute;
+    top: 100px;
+    left: 20px;
+}
+
+button {
+    margin-right: 10px;
+    padding: 10px 15px;
+    background: brown;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #5a2d0c;
+}
+
+/* Content */
+.content {
+    padding: 20px;
+}
+
+/* Card */
+.card {
+    background: #f5f5f5;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+/* Hide sections */
+.hidden {
+    display: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="hero">
+    <img src="janata.jpg" alt="Janata Super Bazaar">
+
+    <h1 class="title">Janata Super Bazaar</h1>
+
+    <div class="nav">
+        <button id="home">Home</button>
+        <button id="list">Groceries</button>
+        <button id="contact">Contact</button>
+        <button id="locate">Location</button>
+    </div>
+</div>
+
+<div class="content">
+
+    <div id="homeSection" class="card">
+        <h2>About Us</h2>
+        <p>
+            Janata Super Bazaar has been serving the community for 25 years 
+            with quality groceries, fresh produce, and trusted service.
+        </p>
+    </div>
+
+    <div id="grocerySection" class="card hidden">
+        <h2>Groceries</h2>
+        <ul>
+            <li>Rice</li>
+            <li>Wheat Flour</li>
+            <li>Milk</li>
+            <li>Eggs</li>
+            <li>Vegetables</li>
+            <li>Fruits</li>
+            <li>Cooking Oil</li>
+        </ul>
+    </div>
+
+    <div id="contactSection" class="card hidden">
+        <h2>Contact</h2>
+        <p>📞 9701862553</p>
+    </div>
+
+</div>
+
+<script>
+window.onload = function () {
+
+    let homeBtn = document.getElementById("home");
+    let listBtn = document.getElementById("list");
+    let contactBtn = document.getElementById("contact");
+    let locateBtn = document.getElementById("locate");
+
+    let homeSection = document.getElementById("homeSection");
+    let grocerySection = document.getElementById("grocerySection");
+    let contactSection = document.getElementById("contactSection");
+
+    function hideAll() {
+        homeSection.classList.add("hidden");
+        grocerySection.classList.add("hidden");
+        contactSection.classList.add("hidden");
+    }
+
+    homeBtn.onclick = function () {
+        hideAll();
+        homeSection.classList.remove("hidden");
+    };
+
+    listBtn.onclick = function () {
+        hideAll();
+        grocerySection.classList.remove("hidden");
+    };
+
+    contactBtn.onclick = function () {
+        hideAll();
+        contactSection.classList.remove("hidden");
+    };
+
+    locateBtn.onclick = function () {
+        let shoplat = 16.299335;
+        let shoplong = 80.408761;
+
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(
+                function (position) {
+                    let userLat = position.coords.latitude;
+                    let userLng = position.coords.longitude;
+
+                    let url = `https://www.google.com/maps/dir/?api=1&origin=${userLat},${userLng}&destination=${shoplat},${shoplong}`;
+                    window.open(url, "_blank");
+                },
+                function () {
+                    alert("Please allow location access");
+                }
+            );
+        } else {
+            alert("Geolocation not supported");
+        }
+    };
+
+};
+</script>
+
+</body>
+</html>
